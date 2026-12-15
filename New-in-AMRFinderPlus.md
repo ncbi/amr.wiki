@@ -2,7 +2,14 @@
 
 __WARNING:__ This version has a different database format from versions 1.0-4.0 and is not compatible with those database versions (ie. this is not compatible with database releases before 2025-12-03.1). Run `amrfinder -u` after installing to download the most recent compatible database version.
 
-AMRFinderPlus version 4.2.4 has a few changes. The most significant is we added the ability for AMRFinderPlus to identify putatively function disrupting mutations in genes that lead to resistance when disrupted (frame shifts and stop codons) . Calls for these genes will have a subtype of POINT_DISRUPT.
+AMRFinderPlus version 4.2.22 includes the new FRAMESHIFT method that merges multiple BLAST HSPs to identify frame shifted proteins from nucleotide sequence. 
+
+- The technique involves combining multiple blast HSPs, so there may be some changes in hit methods and the length of hits because of increases in sensitivity. 
+- Some previously undetected frame-shifted genes will now be reported as FRAMESHIFT.
+- Some hits may change from INTERNAL_STOP or PARTIALX to FRAMESHIFT because additional HSPs are merged to identify the hit.
+- % identities reported are % identities of the aligning regions, so a frame-shifted protein may report 100% identity and 100% coverage.
+
+AMRFinderPlus version 4.2.4 has a few other changes. The most significant is we added the ability for AMRFinderPlus to identify putatively function disrupting mutations in genes that lead to resistance when disrupted (frame shifts and stop codons) . Calls for these genes will have a subtype of POINT_DISRUPT.
 
 As part of this new functionality we slightly revised our standard point mutation naming system to handle the sometimes complex mutations identified by the new POINT_DISRUPT module and to bring them closer to the HGVS standard. "STOP" became "Ter" and Frame shifts will identify the length of sequence before the stop codon E.g., cirA_Y253CfsTer5. See https://github.com/ncbi/amr/wiki/Point-mutation-nomenclature for details.
 
